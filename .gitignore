@@ -1,0 +1,29 @@
+# Gradle e Android
+.gradle/
+.kotlin/
+.idea/
+local.properties
+**/build/
+build-native-host/
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+
+# Artefatos locais
+artifacts/
+*.apk
+*.aab
+
+# Segredos de assinatura: nunca envie ao repositorio
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+
+# Sistema
+.DS_Store
+Thumbs.db

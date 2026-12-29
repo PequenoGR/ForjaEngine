@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ForjaEngine</string>
+    <string name="about_build_info">Versão %1$s • build %2$d • Fase %3$d</string>
+    <string name="logo_desc">Logotipo do ForjaEngine</string>
+
+    <string name="action_back">Voltar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_create">Criar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_rename">Renomear</string>
+    <string name="action_duplicate">Duplicar</string>
+    <string name="action_options">Opções</string>
+
+    <string name="error_action_failed">Não foi possível concluir a ação.</string>
+
+    <string name="project_new">Novo projeto</string>
+    <string name="project_empty_title">Nenhum projeto ainda</string>
+    <string name="project_empty_body">Toque em “Novo projeto” para começar. Cada projeto fica salvo no próprio celular.</string>
+    <string name="project_copy_suffix">cópia</string>
+    <string name="project_rename_title">Renomear projeto</string>
+    <string name="project_duplicate_title">Duplicar projeto</string>
+    <string name="project_delete_title">Excluir projeto</string>
+    <string name="project_delete_message">Excluir “%1$s”? Essa ação não pode ser desfeita.</string>
+    <string name="project_updated_at">Atualizado em %1$s</string>
+    <string name="project_load_failed">Não foi possível abrir este projeto. O arquivo pode estar corrompido ou ter sido excluído.</string>
+    <string name="project_resolution">Resolução base: %1$d × %2$d</string>
+    <string name="project_scenes_header">Cenas</string>
+    <plurals name="project_scene_count">
+        <item quantity="one">%1$d cena</item>
+        <item quantity="other">%1$d cenas</item>
+    </plurals>
+
+    <string name="scene_new">Nova cena</string>
+    <string name="scene_default_name">Cena 1</string>
+    <string name="scene_rename_title">Renomear cena</string>
+    <string name="scene_delete_title">Excluir cena</string>
+    <string name="scene_delete_message">Excluir “%1$s” e todas as entidades dela? Essa ação não pode ser desfeita.</string>
+    <string name="scene_entity_count">Entidades: %1$d</string>
+    <string name="scene_missing">Cena não encontrada.</string>
+
+    <string name="entity_new">Nova entidade</string>
+    <string name="entity_edit_title">Editar entidade</string>
+    <string name="entity_empty_title">Cena vazia</string>
+    <string name="entity_empty_body">Toque em “Nova entidade” para adicionar a primeira entidade desta cena.</string>
+    <string name="entity_delete_title">Excluir entidade</string>
+    <string name="entity_delete_message">Excluir “%1$s”? Essa ação não pode ser desfeita.</string>
+    <string name="entity_summary">Posição %1$s, %2$s • Rotação %3$s°</string>
+
+    <string name="field_project_name">Nome do projeto</string>
+    <string name="field_scene_name">Nome da cena</string>
+    <string name="field_entity_name">Nome</string>
+    <string name="field_x">X</string>
+    <string name="field_y">Y</string>
+    <string name="field_rotation">Rotação (°)</string>
+    <string name="field_scale_x">Escala X</string>
+    <string name="field_scale_y">Escala Y</string>
+    <string name="field_char_counter">%1$d/%2$d</string>
+    <string name="field_name_too_long">Máximo de %1$d caracteres</string>
+    <string name="field_number_invalid">Número inválido</string>
+
+    <string name="native_open">Núcleo</string>
+    <string name="native_title">Núcleo nativo</string>
+    <string name="native_starting">Iniciando o motor nativo…</string>
+    <string name="native_failed">Não foi possível iniciar o motor nativo com OpenGL ES 3.0.</string>
+    <string name="native_demo_4">Demonstração</string>
+    <string name="native_test_1000">Teste: 1.000 sprites</string>
+    <string name="native_stats_fps">FPS: %1$s</string>
+    <string name="native_stats_frame">Quadro: %1$s ms</string>
+    <string name="native_stats_sprites">Sprites: %1$d</string>
+    <string name="native_stats_vertices">Vértices: %1$d</string>
+    <string name="native_stats_draw_calls">Chamadas de desenho: %1$d</string>
+    <string name="native_stats_size">Superfície: %1$d × %2$d</string>
+</resources>

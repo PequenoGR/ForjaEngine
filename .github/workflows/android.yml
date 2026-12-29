@@ -1,0 +1,92 @@
+name: Android CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Testes, lint e APK debug
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Baixar o codigo
+        uses: actions/checkout@v7.0.1
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configurar Gradle 9.6.0
+        uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          gradle-version: "9.6.0"
+
+      - name: Instalar componentes do Android SDK
+        shell: bash
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          (yes | "$SDKMANAGER" --licenses > /dev/null 2>&1) || true
+          "$SDKMANAGER" --install "platforms;android-37.2" "build-tools;36.0.0" "platform-tools" "ndk;30.0.16248370" "cmake;3.22.1"
+
+      - name: Rodar testes nativos (host)
+        run: |
+          cmake -S engine-native/src/main/cpp -B build-native-host -DFORJA_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-native-host --parallel
+          ./build-native-host/forja_core_tests
+
+      - name: Rodar testes unitarios (TestNG)
+        run: gradle --no-daemon --stacktrace :app:testDebugUnitTest :core-model:test
+
+      - name: Rodar lint
+        run: gradle --no-daemon --stacktrace lintDebug
+
+      - name: Gerar APK debug
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Verificar alinhamento 16 KB das bibliotecas nativas
+        run: python3 scripts/verificar_alinhamento_16kb.py app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Preparar artefato do APK
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          cp app/build/outputs/apk/debug/app-debug.apk artifacts/ForjaEngine-fase0-debug.apk
+          cd artifacts
+          sha256sum ForjaEngine-fase0-debug.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Salvar APK como artefato
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ForjaEngine-Fase0-APK
+          path: |
+            artifacts/ForjaEngine-fase0-debug.apk
+            artifacts/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Salvar relatorios de testes e lint
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ForjaEngine-Fase0-relatorios
+          path: |
+            app/build/reports/
+            app/build/test-results/
+            core-model/build/reports/
+            core-model/build/test-results/
+          if-no-files-found: warn
+          retention-days: 30

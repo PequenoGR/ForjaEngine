@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ForjaEngine</string>
+    <string name="about_build_info">Version %1$s • build %2$d • Phase %3$d</string>
+    <string name="logo_desc">ForjaEngine logo</string>
+
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_create">Create</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="action_options">Options</string>
+
+    <string name="error_action_failed">The action could not be completed.</string>
+
+    <string name="project_new">New project</string>
+    <string name="project_empty_title">No projects yet</string>
+    <string name="project_empty_body">Tap “New project” to get started. Each project is stored on this phone.</string>
+    <string name="project_copy_suffix">copy</string>
+    <string name="project_rename_title">Rename project</string>
+    <string name="project_duplicate_title">Duplicate project</string>
+    <string name="project_delete_title">Delete project</string>
+    <string name="project_delete_message">Delete “%1$s”? This action cannot be undone.</string>
+    <string name="project_updated_at">Updated %1$s</string>
+    <string name="project_load_failed">This project could not be opened. The file may be corrupted or missing.</string>
+    <string name="project_resolution">Base resolution: %1$d × %2$d</string>
+    <string name="project_scenes_header">Scenes</string>
+    <plurals name="project_scene_count">
+        <item quantity="one">%1$d scene</item>
+        <item quantity="other">%1$d scenes</item>
+    </plurals>
+
+    <string name="scene_new">New scene</string>
+    <string name="scene_default_name">Scene 1</string>
+    <string name="scene_rename_title">Rename scene</string>
+    <string name="scene_delete_title">Delete scene</string>
+    <string name="scene_delete_message">Delete “%1$s” and all of its entities? This action cannot be undone.</string>
+    <string name="scene_entity_count">Entities: %1$d</string>
+    <string name="scene_missing">Scene not found.</string>
+
+    <string name="entity_new">New entity</string>
+    <string name="entity_edit_title">Edit entity</string>
+    <string name="entity_empty_title">Empty scene</string>
+    <string name="entity_empty_body">Tap “New entity” to add the first entity to this scene.</string>
+    <string name="entity_delete_title">Delete entity</string>
+    <string name="entity_delete_message">Delete “%1$s”? This action cannot be undone.</string>
+    <string name="entity_summary">Position %1$s, %2$s • Rotation %3$s°</string>
+
+    <string name="field_project_name">Project name</string>
+    <string name="field_scene_name">Scene name</string>
+    <string name="field_entity_name">Name</string>
+    <string name="field_x">X</string>
+    <string name="field_y">Y</string>
+    <string name="field_rotation">Rotation (°)</string>
+    <string name="field_scale_x">Scale X</string>
+    <string name="field_scale_y">Scale Y</string>
+    <string name="field_char_counter">%1$d/%2$d</string>
+    <string name="field_name_too_long">Maximum %1$d characters</string>
+    <string name="field_number_invalid">Invalid number</string>
+
+    <string name="native_open">Core</string>
+    <string name="native_title">Native core</string>
+    <string name="native_starting">Starting the native engine…</string>
+    <string name="native_failed">The native engine could not start with OpenGL ES 3.0.</string>
+    <string name="native_demo_4">Demo</string>
+    <string name="native_test_1000">Test: 1,000 sprites</string>
+    <string name="native_stats_fps">FPS: %1$s</string>
+    <string name="native_stats_frame">Frame: %1$s ms</string>
+    <string name="native_stats_sprites">Sprites: %1$d</string>
+    <string name="native_stats_vertices">Vertices: %1$d</string>
+    <string name="native_stats_draw_calls">Draw calls: %1$d</string>
+    <string name="native_stats_size">Surface: %1$d × %2$d</string>
+</resources>
